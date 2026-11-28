@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class Evento{
 
@@ -85,12 +87,30 @@ public class Evento{
         return false;
     }
 
+    public String modalidadeMaisVendida(Evento e){
+        return e.getVendas().stream()
+                .flatMap(v -> v.getIngressos().stream())
+                .collect(Collectors.groupingBy(Ingresso::getModalidade, Collectors.counting()))
+                .entrySet().stream()
+                .max(Map.Entry.comparingByValue())
+                .map(Map.Entry::getKey)
+                .orElse("-");
+
+    }
+
     // participantes com direito à entrada antecipada em um evento
     public int entradaAntecipada(Evento evento) {
         return (int) evento.getVendas().stream()
                 .flatMap(v -> v.getIngressos().stream())
                 .filter(Ingresso::permiteEntradaAntecipada)
                 .count();
+    }
+
+    public BigDecimal getArrecadacao(){
+        return vendas.stream()
+                    .map(Venda::getValorTotal)
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+
     }
 
     public int calcularDisponibilidade(){

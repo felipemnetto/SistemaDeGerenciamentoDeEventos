@@ -84,16 +84,24 @@ public class GestaoEventos {
     }
 
     //metodo que filtra os eventos para mostrar na aba de eventos
-    public List<Evento> filtrarEventos(String situacao, LocalDate de, LocalDate ate, String local) {
-    return eventos.stream()
-            .filter(e -> situacao == null || situacao.equals("Todos")
-                      || (situacao.equals("Futuros") == e.verificaHoras()))
-            .filter(e -> de == null || !e.getData().isBefore(de))
-            .filter(e -> ate == null || !e.getData().isAfter(ate))
-            .filter(e -> local == null || local.isBlank()
-                      || e.getLocal().toLowerCase().contains(local.trim().toLowerCase()))
-            .sorted(Comparator.comparing(Evento::getData).thenComparing(Evento::getHoraInicio))
-            .toList();
+    public List<Evento> filtrarEventos(String filtro, LocalDate de, LocalDate ate, String local) {
+        String f = filtro == null ? "Todos" : filtro;
+
+        // "Maior ocupação" ordena do maior para o menor; as demais, por data
+        Comparator<Evento> ordem = f.equals("Maior ocupação")
+                ? (a, b) -> Double.compare(b.percentualOcupacao(), a.percentualOcupacao())
+                : Comparator.comparing(Evento::getData).thenComparing(Evento::getHoraInicio);
+
+        return eventos.stream()
+                .filter(e -> f.equals("Futuros") ? e.verificaHoras()
+                        : f.equals("Realizados") ? !e.verificaHoras()
+                        : true)
+                .filter(e -> de == null || !e.getData().isBefore(de))
+                .filter(e -> ate == null || !e.getData().isAfter(ate))
+                .filter(e -> local == null || local.isBlank()
+                        || e.getLocal().toLowerCase().contains(local.trim().toLowerCase()))
+                .sorted(ordem)
+                .toList();
     }
 
     private int proximoIngresso = 1;

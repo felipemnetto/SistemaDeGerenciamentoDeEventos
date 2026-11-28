@@ -23,7 +23,7 @@ public class EventosView extends VerticalLayout {
     private final GestaoEventos gestao = GestaoEventos.getInstance();
 
     // Componentes da tela
-    private final ComboBox<String> situacao = new ComboBox<>("Situação");
+    private final ComboBox<String> filtro = new ComboBox<>("Filtro");
     private final DatePicker de = new DatePicker("De");
     private final DatePicker ate = new DatePicker("Até");
     private final TextField local = new TextField("Local");
@@ -35,7 +35,7 @@ public class EventosView extends VerticalLayout {
         configurarGrid();
         configurarPainel();
 
-        HorizontalLayout filtros = new HorizontalLayout(situacao, de, ate, local);
+        HorizontalLayout filtros = new HorizontalLayout(filtro, de, ate, local);
         HorizontalLayout conteudo = new HorizontalLayout(grid, painel);
         conteudo.setWidthFull();
         conteudo.setFlexGrow(1, grid);
@@ -47,14 +47,14 @@ public class EventosView extends VerticalLayout {
 
     //filtros dos eventos da tabela
     private void configurarFiltros() {
-        situacao.setItems("Todos", "Futuros", "Realizados");
-        situacao.setValue("Todos");
+        filtro.setItems("Todos", "Futuros", "Realizados", "Maior ocupação");
+        filtro.setValue("Todos");
 
         local.setValueChangeMode(ValueChangeMode.EAGER); // filtra enquanto digita
         local.setClearButtonVisible(true);
 
         // mantem a tabela atualizada
-        situacao.addValueChangeListener(e -> atualizar());
+        filtro.addValueChangeListener(e -> atualizar());
         de.addValueChangeListener(e -> atualizar());
         ate.addValueChangeListener(e -> atualizar());
         local.addValueChangeListener(e -> atualizar());
@@ -62,7 +62,7 @@ public class EventosView extends VerticalLayout {
 
     private void atualizar() {
         grid.setItems(gestao.filtrarEventos(
-                situacao.getValue(), de.getValue(), ate.getValue(), local.getValue()));
+                filtro.getValue(), de.getValue(), ate.getValue(), local.getValue()));
     }
 
     // tabela de eventos
@@ -114,11 +114,13 @@ public class EventosView extends VerticalLayout {
         painel.add(
                 new H3(e.getTitulo()),
                 new Span(e.getLocal() + " - " + Formatos.data(e.getData()) + " às " + e.getHoraInicio()),
+                new Span("Modalidade mais vendida: "+ e.modalidadeMaisVendida(e)),
                 new Span("Vagas: " + e.calcularDisponibilidade() + " de " + e.getCapacidadeMax()),
                 new Span("Promocionais restantes: " + e.disponibilidadePromocional()
                         + " (limite " + e.getLimiteProm()
                         + ", desconto " + e.getPercentDescontoPromocional() + "%)"),
                 new Span("VIP's vendidos: " + e.entradaAntecipada(e)),
+                new Span("Arrecadação total: " + Formatos.dinheiro(e.getArrecadacao())),
                 new Span("Preço base: " + Formatos.dinheiro(e.getPrecoBase())));
     }
 }
