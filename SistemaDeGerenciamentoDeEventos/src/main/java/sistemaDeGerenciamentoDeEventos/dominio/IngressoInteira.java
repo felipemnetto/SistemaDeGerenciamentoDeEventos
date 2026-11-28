@@ -13,6 +13,9 @@ public class IngressoInteira extends Ingresso {
     }
 
     @Override
+    public String getModalidade() { return "Inteira"; }
+
+    @Override
     public boolean permiteEntradaAntecipada(){
         return false;
     }

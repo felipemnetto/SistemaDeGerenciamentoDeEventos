@@ -68,6 +68,7 @@ public class EventosView extends VerticalLayout {
     // tabela de eventos
 
     private void configurarGrid() {
+        grid.addColumn(Evento::getId).setHeader("Id").setAutoWidth(true);
         grid.addColumn(Evento::getTitulo).setHeader("Evento").setAutoWidth(true);
         grid.addColumn(e -> Formatos.data(e.getData())).setHeader("Data").setAutoWidth(true);
         grid.addColumn(Evento::getLocal).setHeader("Local").setAutoWidth(true);
@@ -117,6 +118,7 @@ public class EventosView extends VerticalLayout {
                 new Span("Promocionais restantes: " + e.disponibilidadePromocional()
                         + " (limite " + e.getLimiteProm()
                         + ", desconto " + e.getPercentDescontoPromocional() + "%)"),
+                new Span("VIP's vendidos: " + e.entradaAntecipada(e)),
                 new Span("Preço base: " + Formatos.dinheiro(e.getPrecoBase())));
     }
 }

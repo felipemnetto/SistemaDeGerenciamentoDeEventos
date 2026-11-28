@@ -13,6 +13,9 @@ public class IngressoPromocional extends Ingresso{
     }
 
     @Override
+    public String getModalidade() { return "Promocional"; }
+
+    @Override
     public BigDecimal calcularPreco() {
         return getEvento()
               .getPrecoBase()

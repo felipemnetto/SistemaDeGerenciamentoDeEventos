@@ -162,6 +162,12 @@ public class GestaoEventos {
         return List.copyOf(eventos);
     }
 
+    public List<Evento> getEventosFuturos(){
+        return eventos.stream()
+                .filter(e -> e.verificaHoras())
+                .toList();
+    }
+
     public static GestaoEventos getInstance() {
         if (instancia == null) {
             instancia = new GestaoEventos();

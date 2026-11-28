@@ -66,7 +66,7 @@ public class Venda {
             throw new RegraDeNegocioException("A venda deve possuir pelo menos um ingresso.");
         }
 
-        if (!evento.verificaHora(dataHora)) {
+        if (!evento.verificaHoras(dataHora)) {
             throw new RegraDeNegocioException("Não é possível vender ingressos para eventos passados.");
         }
 

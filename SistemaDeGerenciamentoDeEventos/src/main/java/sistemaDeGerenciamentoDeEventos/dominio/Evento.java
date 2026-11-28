@@ -85,6 +85,14 @@ public class Evento{
         return false;
     }
 
+    // participantes com direito à entrada antecipada em um evento
+    public int entradaAntecipada(Evento evento) {
+        return (int) evento.getVendas().stream()
+                .flatMap(v -> v.getIngressos().stream())
+                .filter(Ingresso::permiteEntradaAntecipada)
+                .count();
+    }
+
     public int calcularDisponibilidade(){
         return  capacidadeMax - countIngressos;
     }
@@ -142,10 +150,10 @@ public class Evento{
     }
 
     public boolean verificaHoras() {
-        return verificaHora(LocalDateTime.now());
+        return verificaHoras(LocalDateTime.now());
     }
 
-    public boolean verificaHora(LocalDateTime momento) {
+    public boolean verificaHoras(LocalDateTime momento) {
         return momento.isBefore(LocalDateTime.of(data, horario_inicio));
     }
 }

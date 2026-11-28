@@ -58,7 +58,7 @@ public class IngressosView extends VerticalLayout {
     }
 
     private void configurarCampos() {
-        evento.setItems(gestao.getEventos());
+        evento.setItems(gestao.getEventosFuturos());
         evento.setItemLabelGenerator(e -> e.getTitulo() + " - " + Formatos.data(e.getData()));
         evento.setWidth("360px");
 

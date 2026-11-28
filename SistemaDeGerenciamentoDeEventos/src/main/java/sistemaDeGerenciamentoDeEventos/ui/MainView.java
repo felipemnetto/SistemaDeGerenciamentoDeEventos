@@ -33,7 +33,6 @@ public class MainView extends AppLayout {
         menu.addItem(new SideNavItem("Novo evento", CadastroEventoView.class, VaadinIcon.PLUS.create()));
         menu.addItem(new SideNavItem("Ingressos", IngressosView.class, VaadinIcon.TICKET.create()));
         menu.addItem(new SideNavItem("Vendas", VendasView.class, VaadinIcon.MONEY.create()));
-        menu.addItem(new SideNavItem("Relatórios", RelatoriosView.class, VaadinIcon.CHART.create()));
 
         addToNavbar(new DrawerToggle(), titulo, botaoCarrinho);
         addToDrawer(menu);

@@ -19,6 +19,8 @@ public class IngressoMeiaEntrada extends Ingresso {
     public BigDecimal calcularPreco(){
         return getEvento().getPrecoBase().multiply(multiplicador);
     }
+    @Override
+    public String getModalidade() { return "Meia-entrada"; }
 
     @Override
     public boolean permiteEntradaAntecipada(){

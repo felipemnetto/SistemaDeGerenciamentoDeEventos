@@ -35,6 +35,7 @@ public abstract class Ingresso{
         return evento;
     }
 
+    public abstract String getModalidade();
     public abstract BigDecimal calcularPreco();
     public abstract boolean permiteEntradaAntecipada();
 }

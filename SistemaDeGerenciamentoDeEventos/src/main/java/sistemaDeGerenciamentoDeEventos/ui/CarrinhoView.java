@@ -34,7 +34,7 @@ public class CarrinhoView extends Dialog {
 
     public CarrinhoView() {
         setHeaderTitle("Carrinho");
-        setWidth("700px");
+        setWidth("800px");
 
         configurarGrid();
 
@@ -61,7 +61,8 @@ public class CarrinhoView extends Dialog {
                 .setHeader("Modalidade").setAutoWidth(true);
         grid.addColumn(i -> i.getNomeParticipante()).setHeader("Participante").setAutoWidth(true);
         grid.addColumn(i -> i.getCpfParticipante()).setHeader("CPF").setAutoWidth(true);
-        grid.addColumn(i -> Formatos.dinheiro(i.calcularPreco())).setHeader("Preço");
+        grid.addColumn(i -> Formatos.dinheiro(i.calcularPreco())).setHeader("Preço").setAutoWidth(true);
+        grid.addColumn(i -> i.permiteEntradaAntecipada() ? "Sim" : "Não").setHeader("Entrada antecipada").setAutoWidth(true);
         grid.addComponentColumn(ingresso -> {
             Button remover = new Button(VaadinIcon.TRASH.create(), e -> {
                 carrinho.remover(ingresso);

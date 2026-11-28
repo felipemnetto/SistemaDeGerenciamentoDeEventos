@@ -15,6 +15,9 @@ public class IngressoVip extends Ingresso{
     }
 
     @Override
+    public String getModalidade() { return "VIP"; }
+
+    @Override
     public boolean permiteEntradaAntecipada(){
         return true;
     };
