@@ -49,7 +49,7 @@ public class VendasView extends VerticalLayout {
         eventos.setItems(gestao.getEventos());
         eventos.setItemLabelGenerator(e -> e.getTitulo() + " - " + Formatos.data(e.getData()));
         eventos.setWidth("360px");
-        eventos.setClearButtonVisible(true); 
+        eventos.setClearButtonVisible(true);
         eventos.addValueChangeListener(e -> atualizar());
     }
 
@@ -103,7 +103,7 @@ public class VendasView extends VerticalLayout {
         for (Ingresso i : v.getIngressos()) {
             VerticalLayout bloco = new VerticalLayout(
                     new Span(i.getId() + " - " + i.getModalidade()),
-                    new Span("Participante: " + i.getNomeParticipante()),
+                    new Span(i.getNomeParticipante()),
                     new Span("CPF: " + i.getCpfParticipante()),
                     new Span("Preço: " + Formatos.dinheiro(i.calcularPreco())),
                     new Span("Entrada antecipada: " + (i.permiteEntradaAntecipada() ? "Sim" : "Não")));
