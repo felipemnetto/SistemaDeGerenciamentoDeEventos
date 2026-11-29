@@ -58,6 +58,8 @@ public class CadastroEventoView extends VerticalLayout {
         id.setReadOnly(true);
         id.setValue(gestao.proximoIdEvento());
 
+        data.setLocale(Locale.of("pt", "BR"));
+
         horario_inicio.setLocale(Locale.of("pt", "BR"));
 
         capacidadeMax.setMin(1);

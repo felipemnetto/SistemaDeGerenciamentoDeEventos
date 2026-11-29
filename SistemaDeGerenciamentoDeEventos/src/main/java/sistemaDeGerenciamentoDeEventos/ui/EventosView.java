@@ -1,5 +1,7 @@
 package sistemaDeGerenciamentoDeEventos.ui;
 
+import java.util.Locale;
+
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.datepicker.DatePicker;
 import com.vaadin.flow.component.grid.Grid;
@@ -52,6 +54,9 @@ public class EventosView extends VerticalLayout {
 
         local.setValueChangeMode(ValueChangeMode.EAGER); // filtra enquanto digita
         local.setClearButtonVisible(true);
+
+        de.setLocale(Locale.of("pt", "BR"));
+        ate.setLocale(Locale.of("pt", "BR"));
 
         // mantem a tabela atualizada
         filtro.addValueChangeListener(e -> atualizar());
