@@ -169,6 +169,10 @@ public class Evento{
         return List.copyOf(vendas);
     }
 
+    public int getTotalVendas(){
+        return vendas.size();
+    }
+
     public boolean verificaHoras() {
         return verificaHoras(LocalDateTime.now());
     }

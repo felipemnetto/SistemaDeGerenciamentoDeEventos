@@ -149,7 +149,13 @@ public class GestaoEventos {
         return String.format("E%03d", eventos.size() + 1);
     }
 
-    private int proximaVenda = 1;
+    public String proximoIdVenda(){
+        int qtdVendas = eventos.stream()
+                .mapToInt(Evento::getTotalVendas)
+                .sum();
+
+        return String.format("V%03d", qtdVendas + 1);
+    }
 
     // usado pelo "Pagar" do carrinho. Tudo ou nada: se Venda.addIngresso recusar, nada é registrado.
     // Quem esvazia o carrinho é a tela, só depois que este método voltar sem erro.
@@ -160,9 +166,9 @@ public class GestaoEventos {
         if (comprador == null || comprador.isBlank()) {
             throw new RegraDeNegocioException("Informe o nome do comprador.");
         }
-        Venda venda = new Venda("VEND-" + proximaVenda, comprador.trim(), LocalDateTime.now(), evento);
+
+        Venda venda = new Venda(proximoIdVenda(), comprador.trim(), LocalDateTime.now(), evento);
         venda.addIngresso(ingressos);
-        proximaVenda++; // só avança se a venda foi aceita
         return venda;
     }
 
