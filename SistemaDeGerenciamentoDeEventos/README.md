@@ -36,7 +36,6 @@ Os dados iniciais são carregados automaticamente dos arquivos CSV da pasta `Dad
 | Eventos filtrados por período ou local | Campos "De", "Até" e "Local" |
 | Quantidade de ingressos vendidos por evento | Coluna "Vendidos" |
 | Arrecadação total por evento | Coluna "Arrecadação" |
-| Arrecadação agrupada por modalidade | Painel de detalhes (do evento selecionado ou, sem seleção, dos eventos listados) |
 | Ranking de eventos por ingressos vendidos | Coluna "Vendidos" (ordenável) |
 | Percentual de ocupação | Barra de progresso e percentual na tabela; filtro "Maior ocupação" |
 | Modalidade mais vendida em um evento | Painel de detalhes |
@@ -86,15 +85,7 @@ src/main/java/sistemaDeGerenciamentoDeEventos/
 - Não há pagamento eletrônico: "Finalizar venda" apenas registra a venda.
 - O carrinho é uma única instância compartilhada pela aplicação. Isso basta para o uso local e didático descrito no enunciado.
 
-## Esclarecimentos de requisitos
-
-_Registrar aqui as dúvidas levadas ao professor e as respostas. Até o momento, nenhum esclarecimento foi solicitado._
-
-| Data | Dúvida | Resposta |
-|---|---|---|
-| | | |
-
-### Interpretações adotadas por nossa conta (confirmar, se necessário)
+### Interpretações adotadas por nossa conta
 
 - O desconto promocional é digitado como número de 0 a 100 (por exemplo, `20` para 20%), o mesmo formato do `modalidades_evento.csv`.
 - Colocar ingresso no carrinho não reserva vaga (ver acima).
